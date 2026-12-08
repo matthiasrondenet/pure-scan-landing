@@ -1,19 +1,19 @@
 import React from 'react';
-import { DOWNLOAD_URL, PRIVACY_URL, TEST_GROUP_URL, TEST_OPTIN_URL } from '../constants.ts';
+import { DOWNLOAD_URL, PLAY_URL, PRIVACY_URL } from '../constants.ts';
 import { useI18n } from '../i18n.tsx';
 import { Layout } from './Layout.tsx';
 import { Logo } from './Logo.tsx';
 
 const ICONS: React.ReactNode[] = [
-  <>
+  <React.Fragment key="scan">
     <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" />
     <path d="M4 12h16" />
-  </>,
-  <path d="M5 6V4h14v2M12 4v16M9 20h6" />,
-  <>
+  </React.Fragment>,
+  <path key="text" d="M5 6V4h14v2M12 4v16M9 20h6" />,
+  <React.Fragment key="pdf">
     <path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z" />
     <path d="M14 3v4h4M9 13h6M9 17h6" />
-  </>,
+  </React.Fragment>,
 ];
 
 const DownloadIcon: React.FC = () => (
@@ -77,7 +77,6 @@ const Phone: React.FC = () => {
 
 export const Home: React.FC = () => {
   const { t } = useI18n();
-  const showTest = TEST_GROUP_URL !== '' && TEST_OPTIN_URL !== '';
 
   return (
     <Layout>
@@ -94,10 +93,11 @@ export const Home: React.FC = () => {
                 <span className="accent">{t.heroTitleAccent}</span>
               </h1>
               <p className="hero__lead">{t.heroText}</p>
-              <a className="store" href={DOWNLOAD_URL}>
+              <a className="store" href={PLAY_URL}>
                 <DownloadIcon />
-                <span className="store__label">{t.downloadCta}</span>
+                <span className="store__label">{t.playCta}</span>
               </a>
+              <a href={DOWNLOAD_URL}>{t.apkCta}</a>
               <span className="note">{t.downloadNote}</span>
             </div>
             <Phone />
@@ -160,30 +160,15 @@ export const Home: React.FC = () => {
                 <p>{t.downloadText}</p>
               </div>
               <div className="cta__action">
-                <a className="store store--light" href={DOWNLOAD_URL}>
+                <a className="store store--light" href={PLAY_URL}>
                   <DownloadIcon />
-                  <span className="store__label">{t.downloadCta}</span>
+                  <span className="store__label">{t.playCta}</span>
                 </a>
-                {/* Later: add a "Get it on Google Play" link and render the QR image
-                    (alt "Scan to download Pure Scan on Google Play.") inside this slot. */}
-                <div className="cta__qr" />
+                <a className="cta__apk" href={DOWNLOAD_URL}>
+                  {t.apkCta}
+                </a>
               </div>
             </div>
-            {showTest && (
-              <div className="test">
-                <h3>{t.testTitle}</h3>
-                <p>{t.testText}</p>
-                <div className="test__steps">
-                  <a className="test__link" href={TEST_GROUP_URL}>
-                    {t.testStepGroup}
-                  </a>
-                  <a className="test__link" href={TEST_OPTIN_URL}>
-                    {t.testStepOptin}
-                  </a>
-                </div>
-                <span className="test__note">{t.testSwitchNote}</span>
-              </div>
-            )}
           </div>
         </section>
       </main>

@@ -52,8 +52,9 @@ export const parseMarkdown = (source: string): ParsedPolicy => {
     else push(intro, line);
   }
 
-  const [first, ...sections] = all;
-  const summary = first?.blocks.flatMap((b) => (b.type === 'ul' ? b.items : [])) ?? [];
+  const sections = all.slice(1);
+  // The first section is the summary; a source without sections gives an empty one.
+  const summary = all.slice(0, 1).flatMap((s) => s.blocks.flatMap((b) => (b.type === 'ul' ? b.items : [])));
 
   return { meta, intro, summary, sections };
 };
