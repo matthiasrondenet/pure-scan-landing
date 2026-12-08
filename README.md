@@ -4,8 +4,8 @@
 
 Site for Pure Scan, a private document scanner for Android: a landing page and the privacy policy.
 
-- Landing: https://purescan.yasd.io/
-- Privacy policy: https://purescan.yasd.io/privacy/
+- Landing: https://pure-scan.yasd.io/
+- Privacy policy: https://pure-scan.yasd.io/privacy/
 
 Built with React 19, TypeScript and Vite 8. No CSS framework, no third-party requests.
 
@@ -26,7 +26,7 @@ npm run dev
 | `npm run lint`     | Run ESLint                          |
 | `npm run lint:fix` | Run ESLint with auto-fix            |
 
-The site is three static pages (`index.html`, `privacy/index.html`, `404.html`), each mounting the same React entry. The deploy workflow builds with `VITE_BASE=/`, since the site is served from the custom domain purescan.yasd.io.
+The site is three static pages (`index.html`, `privacy/index.html`, `404.html`), each mounting the same React entry. The deploy workflow builds with `VITE_BASE=/`, since the site is served from the custom domain pure-scan.yasd.io.
 
 ## Privacy wording
 
