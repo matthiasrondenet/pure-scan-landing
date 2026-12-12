@@ -1,7 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import policyEn from './content/privacy-policy.md?raw';
-import policyFr from './content/privacy-policy.fr.md?raw';
-import { parseMarkdown, type ParsedPolicy } from './markdown.ts';
+import { privacy, type PolicyCopy } from './copy/privacy.ts';
 
 export type Lang = 'fr' | 'en';
 export type Page = 'home' | 'privacy' | 'not-found';
@@ -60,7 +58,7 @@ export interface Copy {
   policyBack: string;
   policyToc: string;
   policySummaryLabel: string;
-  policy: ParsedPolicy;
+  policy: PolicyCopy;
 
   // 404
   notFoundDocumentTitle: string;
@@ -128,7 +126,7 @@ const en: Copy = {
   policyBack: '← Back to home',
   policyToc: 'On this page',
   policySummaryLabel: 'The short version',
-  policy: parseMarkdown(policyEn),
+  policy: privacy.en,
 
   notFoundDocumentTitle: 'Page not found — Pure Scan',
   notFoundTitle: 'Page not found.',
@@ -196,7 +194,7 @@ const fr: Copy = {
   policyBack: "← Retour à l'accueil",
   policyToc: 'Sur cette page',
   policySummaryLabel: 'En bref',
-  policy: parseMarkdown(policyFr),
+  policy: privacy.fr,
 
   notFoundDocumentTitle: 'Page introuvable — Pure Scan',
   notFoundTitle: 'Page introuvable.',

@@ -2,7 +2,7 @@ import React from 'react';
 import { BASE } from '../constants.ts';
 import { useI18n } from '../i18n.tsx';
 import { Layout } from './Layout.tsx';
-import { MarkdownBlocks } from './Markdown.tsx';
+import { RichBlocks } from './Rich.tsx';
 
 export const Privacy: React.FC = () => {
   const { t } = useI18n();
@@ -24,7 +24,7 @@ export const Privacy: React.FC = () => {
         <div className="container policy">
           <div className="policy__summary">
             <span className="eyebrow">{t.policySummaryLabel}</span>
-            <MarkdownBlocks blocks={intro} />
+            <RichBlocks blocks={intro} />
             <ul>
               {summary.map((s) => (
                 <li key={s}>{s}</li>
@@ -48,7 +48,7 @@ export const Privacy: React.FC = () => {
                   <h2>
                     {i + 1}. {s.title}
                   </h2>
-                  <MarkdownBlocks blocks={s.blocks} />
+                  <RichBlocks blocks={s.blocks} />
                 </section>
               ))}
             </article>
