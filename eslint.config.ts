@@ -7,7 +7,7 @@ import pluginReactRefresh from 'eslint-plugin-react-refresh'
 import prettierConfig from 'eslint-config-prettier'
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules'] },
+  { ignores: ['dist', 'dist-ssr', 'node_modules'] },
 
   // Base JS + strict TypeScript
   js.configs.recommended,

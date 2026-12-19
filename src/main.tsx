@@ -1,28 +1,15 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import './index.css';
-import { Home } from './components/Home.tsx';
-import { NotFound } from './components/NotFound.tsx';
-import { Privacy } from './components/Privacy.tsx';
-import { I18nProvider, type Page } from './i18n.tsx';
+import { detectLang } from './i18n.tsx';
+import { app, isPage } from './pages.tsx';
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Root element not found');
 
-const pages: Record<Page, React.FC> = {
-  home: Home,
-  privacy: Privacy,
-  'not-found': NotFound,
-};
+const key = root.dataset.page ?? 'home';
+const page = isPage(key) ? key : 'not-found';
+const lang = detectLang();
 
-const key = (root.dataset.page ?? 'home') as Page;
-const page: Page = key in pages ? key : 'not-found';
-const Component = pages[page];
-
-createRoot(root).render(
-  <StrictMode>
-    <I18nProvider page={page}>
-      <Component />
-    </I18nProvider>
-  </StrictMode>
-);
+// The production build ships English markup; the dev server ships an empty root.
+if (lang === 'en' && root.hasChildNodes()) hydrateRoot(root, app(page, lang));
+else createRoot(root).render(app(page, lang));
