@@ -23,7 +23,7 @@ export const Privacy: React.FC = () => {
 
         <div className="container policy">
           <div className="policy__summary">
-            <span className="eyebrow">{t.policySummaryLabel}</span>
+            <h2>{t.policySummaryLabel}</h2>
             <RichBlocks blocks={intro} />
             <ul>
               {summary.map((s) => (
